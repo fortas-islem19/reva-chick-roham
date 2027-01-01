@@ -9,7 +9,11 @@ export const SHOP = {
   phoneDisplay: '0553 46 38 85',
   whatsapp: '213553463885',
   instagram: 'https://www.instagram.com/reva_chic/',
-  tiktok: ['https://vt.tiktok.com/ZSGdo5ft7/', 'https://vt.tiktok.com/ZSGdotunx/'],
+  tiktok: 'https://www.tiktok.com/@rva.chic',
+  videos: [
+    { title: 'فيديو الخواتم الأربعة', url: 'https://www.tiktok.com/@rva.chic/video/7717271604228803858' },
+    { title: 'فيديو قلادة إنفينيتي', url: 'https://www.tiktok.com/@rva.chic/video/7715501463266528519' },
+  ],
   facebook: '', // ضع رابط صفحة الفايسبوك هنا ليظهر في الصفحة
 }
 
@@ -26,7 +30,7 @@ export const PRODUCTS = [
   {
     id: 'infinity',
     name: 'طقم إنفينيتي',
-    detail: 'قلادة اللانهاية المرصّعة مع الخواتم الأربعة، باللون الفضي.',
+    detail: 'قلادة اللانهاية المرصّعة، رمز الحب الأبدي، مع الخواتم الأربعة. باللون الفضي.',
     price: null,
     metals: ['silver'],
   },

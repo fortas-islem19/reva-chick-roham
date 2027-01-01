@@ -124,8 +124,8 @@ export default function App() {
 
         <section className="vows" id="rings">
           <div className="vows-head">
-            <h2>يهديها العلبة ويقول لها</h2>
-            <p>أربعة خواتم بأربعة أشكال. تلبسها معاً فوق بعضها، أو تختار كل يوم واحداً.</p>
+            <h2>نسائي الأربعة في قلب واحد</h2>
+            <p>يهديها العلبة ويقولها لها أربع مرات. تلبسها معاً فوق بعضها، أو تختار كل يوم واحداً.</p>
             <MetalSwitch name="vow-metal" value={ringsMetal} options={rings.metals} onChange={(m) => setOrder((o) => ({ ...withProduct(o, 'rings'), metal: m }))} />
           </div>
           <ol>
@@ -194,8 +194,9 @@ export default function App() {
           <h2>شاهدها في الفيديو</h2>
           <ul>
             <li><a href={SHOP.instagram} target="_blank" rel="noreferrer">إنستغرام <bdi>@reva_chic</bdi></a></li>
-            {SHOP.tiktok.map((url, i) => (
-              <li key={url}><a href={url} target="_blank" rel="noreferrer">تيك توك، الفيديو {i ? 'الثاني' : 'الأول'}</a></li>
+            <li><a href={SHOP.tiktok} target="_blank" rel="noreferrer">تيك توك <bdi>@rva.chic</bdi></a></li>
+            {SHOP.videos.map((v) => (
+              <li key={v.url}><a href={v.url} target="_blank" rel="noreferrer">{v.title}</a></li>
             ))}
             {SHOP.facebook && <li><a href={SHOP.facebook} target="_blank" rel="noreferrer">فايسبوك</a></li>}
           </ul>
