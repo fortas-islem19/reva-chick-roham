@@ -5,6 +5,8 @@ export const money = (n) => `${n} دج`
 // كما تُكتب الأسعار في المتجر: 1300 دج = 130 ألف
 export const inThousands = (n) => `${n / 10} ألف`
 
+export const metalsOf = (product) => Object.keys(product.photos)
+
 export const EMPTY_ORDER = {
   product: 'rings',
   metal: 'gold',
@@ -31,7 +33,7 @@ export function normalizePhone(input) {
 
 /** اختيار منتج قد يفرض لوناً، فنبقي اللون دائماً صالحاً */
 export function withProduct(order, productId) {
-  const { metals } = PRODUCTS.find((p) => p.id === productId)
+  const metals = metalsOf(PRODUCTS.find((p) => p.id === productId))
   return {
     ...order,
     product: productId,

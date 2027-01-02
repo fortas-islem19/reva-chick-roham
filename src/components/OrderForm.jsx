@@ -1,11 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { BOXES, MAX_QUANTITY, METALS, PRODUCTS, SHOP } from '../config.js'
-import { EMPTY_ORDER, inThousands, money, orderMessage, postOrder, summarize, validate, whatsappLink, withProduct } from '../order.js'
+import { EMPTY_ORDER, inThousands, metalsOf, money, orderMessage, postOrder, summarize, validate, whatsappLink, withProduct } from '../order.js'
 import { WILAYAS } from '../wilayas.js'
-import { MetalSwitch } from '../App.jsx'
-import { Clasp, GiftBox } from './Art.jsx'
+import { boxImage, photoOf } from '../photos.js'
+import MetalSwitch from './MetalSwitch.jsx'
 
 const ENDPOINT = import.meta.env.VITE_ORDER_ENDPOINT
+
+function Clasp() {
+  return (
+    <svg className="clasp" viewBox="0 0 64 34" aria-hidden="true">
+      <path d="M8 10L18 17L24 6L32 15L40 6L46 17L56 10L51 30H13Z" fill="#d9a63d" />
+      <path d="M8 10L18 17L24 6L32 15V30H13Z" fill="#f3d27b" />
+      <path d="M13 26H51L50 32H14Z" fill="#a87620" />
+      {[8, 24, 40, 56].map((x, i) => <circle key={x} cx={x} cy={i % 3 ? 5 : 9} r="3" fill="#fbe7a8" />)}
+    </svg>
+  )
+}
 
 function Field({ id, label, error, hint, children }) {
   return (
@@ -57,7 +68,7 @@ function Sent({ result, onReset }) {
   )
 }
 
-export default function OrderForm({ order, setOrder, setMetal, photos }) {
+export default function OrderForm({ order, setOrder, setMetal }) {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
   const [result, setResult] = useState(null)
@@ -97,11 +108,11 @@ export default function OrderForm({ order, setOrder, setMetal, photos }) {
     setResult(null)
   }
 
-  if (result) return <div className="panel"><Clasp className="clasp" /><Sent result={result} onReset={reset} /></div>
+  if (result) return <div className="panel"><Clasp /><Sent result={result} onReset={reset} /></div>
 
   return (
     <form className="panel" ref={form} onSubmit={submit} noValidate>
-      <Clasp className="clasp" />
+      <Clasp />
       <div className="form-main">
         <h2>جهّز علبتها</h2>
 
@@ -111,12 +122,12 @@ export default function OrderForm({ order, setOrder, setMetal, photos }) {
             {PRODUCTS.map((p) => (
               <label key={p.id} className="choice">
                 <input type="radio" name="product" value={p.id} checked={order.product === p.id} onChange={() => setOrder((o) => withProduct(o, p.id))} />
-                <img src={photos[p.id][p.metals.includes(order.metal) ? order.metal : p.metals[0]]} alt="" />
+                <img src={photoOf(p, order.metal)} alt="" />
                 <span><b>{p.name}</b><small>{p.price === null ? 'السعر يُؤكد' : money(p.price)}</small></span>
               </label>
             ))}
           </div>
-          {product.metals.length > 1 && <MetalSwitch name="metal" value={order.metal} options={product.metals} onChange={setMetal} />}
+          {metalsOf(product).length > 1 && <MetalSwitch name="metal" value={order.metal} options={metalsOf(product)} onChange={setMetal} />}
         </fieldset>
 
         <fieldset>
@@ -125,7 +136,7 @@ export default function OrderForm({ order, setOrder, setMetal, photos }) {
             {BOXES.map((b) => (
               <label key={b.id} className="choice">
                 <input type="radio" name="box" value={b.id} checked={order.box === b.id} onChange={() => set('box', b.id)} />
-                <GiftBox kind={b.id} />
+                <img src={boxImage(b.id, order.metal)} alt="" />
                 <span>
                   <b>{b.name}</b>
                   <small>{b.detail}</small>
@@ -172,6 +183,7 @@ export default function OrderForm({ order, setOrder, setMetal, photos }) {
 
       <aside className="summary">
         <h3>طلبك</h3>
+        <img key={order.box + order.metal} src={boxImage(order.box, order.metal)} alt={`${box.name}، خواتم بلون ${METALS[order.metal]}`} />
         <dl>
           <div><dt>{product.name}، {METALS[order.metal]}{order.quantity > 1 && <> <bdi>× {order.quantity}</bdi></>}</dt><dd>{productTotal === null ? 'يُؤكد' : money(productTotal)}</dd></div>
           <div><dt>{box.name}</dt><dd>{boxTotal === null ? 'يُؤكد' : boxTotal === 0 ? 'داخلة في السعر' : money(boxTotal)}</dd></div>

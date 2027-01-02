@@ -19,29 +19,37 @@ export const SHOP = {
 
 export const METALS = { gold: 'ذهبي', silver: 'فضي' }
 
+// لإضافة منتج: ضع صورته في src/assets/products ثم أضف كتلة هنا.
+//   photos  صورة لكل لون متوفر (gold أو silver أو الاثنان)
+//   wide    true ليأخذ المنتج مساحة مضاعفة في الشبكة
+// يظهر المنتج تلقائياً في الشبكة وفي نموذج الطلب، ويأخذ أحد أماكن «قريباً».
 export const PRODUCTS = [
   {
     id: 'rings',
     name: 'الخواتم الأربعة',
     detail: 'خاتم التاج، خاتم الحجر البيضاوي، الخاتم المفتوح والحلقة السادة. تُلبس معاً أو كل واحد وحده.',
     price: 1300,
-    metals: ['gold', 'silver'],
+    wide: true,
+    photos: { gold: 'rings-gold.webp', silver: 'rings-silver.webp' },
   },
   {
     id: 'infinity',
     name: 'طقم إنفينيتي',
     detail: 'قلادة اللانهاية المرصّعة، رمز الحب الأبدي، مع الخواتم الأربعة. باللون الفضي.',
     price: null,
-    metals: ['silver'],
+    photos: { silver: 'infinity-silver.webp' },
   },
   {
     id: 'duo',
     name: 'طقم الحلقتين',
     detail: 'قلادة بحلقتين متشابكتين مع الخواتم الأربعة، باللون الذهبي.',
     price: null,
-    metals: ['gold'],
+    photos: { gold: 'duo-gold.webp' },
   },
 ]
+
+// أماكن محجوزة للقطع القادمة. ضع false لإخفائها.
+export const SHOW_COMING_SOON = true
 
 export const BOXES = [
   { id: 'standard', name: 'العلبة العادية', detail: 'داخلة في السعر', price: 0 },
